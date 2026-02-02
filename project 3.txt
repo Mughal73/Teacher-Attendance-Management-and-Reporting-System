@@ -1,0 +1,249 @@
+#include <iostream>
+#include <string>
+using namespace std;
+class Student
+{
+     public:
+    int option, saveMemo;
+    char choice;
+    long ID[30];
+    string name[30];
+    string address[30];
+    long long phoneNo[30];
+    int StdCount = 0;
+    void InsertStudent(){
+        while (StdCount <= 30)
+        {
+            long NormID;
+            long long NormphoneNo;
+            string NormName;
+            string NormAddress;
+            cout << "Enter Student's Name: ";
+            cin.ignore();
+
+            getline(cin, NormName);
+            cout<<"Enter the Student's ID: ";
+            cin>>NormID;
+            cin.ignore();
+            cout<<"Enter the Address of Student: ";
+            getline(cin,NormAddress);
+            cout<<"Enter the Phone Number: ";
+            cin >>NormphoneNo;
+            bool Checker;
+            Checker=false;
+            for(int i=0;i<=StdCount;i++)
+            {
+                if(ID[i]==NormID)
+                {
+                    Checker = true;
+                    break;
+                }
+                else if(name[i]==NormName)
+                {
+                    Checker=true;
+                    break;
+                }
+            }
+            if(Checker)
+            {
+                cout<<"Duplicate Name Entered or Same Input Again!!" << endl;
+            }
+            else
+            {
+                cout << "Enter 1 to Save Info / Enter 0 to Erase Info: ";
+                cin >> saveMemo;
+                if (saveMemo == 1)
+                {
+                    ID[StdCount] = NormID;
+                    name[StdCount] = NormName;
+                    address[StdCount] = NormAddress;
+                    phoneNo[StdCount] = NormphoneNo;
+                    StdCount++;
+                    cout << "Record Saved Successfully.\n";
+                }
+                else
+                {
+                    cout<<"Record Not Saved.\n";
+                }
+            }
+
+            cout<<"Want to insert another record? [y/n]: ";
+            cin>>choice;
+            if (choice=='n' || choice=='N')
+                break;
+        }
+        cout<<"Operation Ended..."<<endl;
+    }
+    void UpdateRecord(){
+     bool check;
+     int IDCheck;
+     while (true){
+     check=false;
+     cout<<"Enter the Roll no for Checker: ";
+     cin>>IDCheck;
+     for(int i=0;i<StdCount;i++) {
+         if (IDCheck==ID[i]) {
+             cout<<"Current Information:\n";
+             cout<<"Name: " << name[i] << endl;
+             cout<<"ID: " << ID[i] << endl;
+             cout<<"Address: " << address[i] << endl;
+             cout<<"Phone: " << phoneNo[i] << endl;
+             cout<<"Do you want to update [y/n]?: ";
+             char update;
+             cin>>update;
+             cin.ignore();
+             if (update == 'y' || update == 'Y') {
+                 cout<< "Enter New ID: ";
+                 cin>> ID[i];
+                 cin.ignore();
+                 cout<< "Enter New Name: ";
+                 getline(cin, name[i]);
+                 cout<< "Enter New Address: ";
+                 getline(cin, address[i]);
+                 cout<< "Enter New Phone Number: ";
+                 cin>> phoneNo[i];
+                 cout<< "Record updated successfully.\n";
+             }
+             check=true;
+             break;
+         }
+     }
+     if (check==false) {
+         cout << "No student found with ID " << IDCheck << ".\n";
+     }
+     char redo;
+     cout << "Do you want to update another record ?[y/n]?: ";
+     cin>>redo;
+     cout << "Do you want to update another record? [y/n]: ";
+        cin >> redo;
+        if (redo == 'n' || redo == 'N') {
+            break;
+ }
+}    
+}
+void DeleteRecord(){
+while(true){
+long deleteID;
+bool FindID2Delete=false;
+cout<<"Enter ID of the student to delete record: ";
+cin>>deleteID;
+for(int i=0;i<StdCount;i++){
+if(ID[i]==deleteID){
+cout<<"Initializing Delete..."<<endl;
+cout<<"Record holding name : "<<name[i]<<endl;
+//nested loop for rearanging all records after one record is deleted...
+for(int j=i;j<StdCount;j++){
+    ID[j]=ID[j+1];
+    name[j]=name[j+1];
+    address[j]=address[j+1];
+    phoneNo[j]=phoneNo[j+1];
+}
+StdCount--;
+cout<<"Record Deleted for "<<name[i]<<" successfully...";
+FindID2Delete=true;
+break;
+}
+}
+if(!FindID2Delete){
+    cout<<"No Record found against ID "<<deleteID<<endl;
+}
+
+char DELchoice;
+cout<<"Do you want to delete another record? ";
+cin>>DELchoice;
+if(DELchoice=='n' || DELchoice=='N'){
+    break;
+}
+}
+}
+void SearchStudent(){
+    while(true) {
+        long searchID;
+        bool found=false;
+        cout<<"Enter Student ID to search: ";
+        cin>>searchID;
+        for(int i=0;i<StdCount;i++) {
+        if(ID[i]==searchID){
+                cout<< "Student Found: "<<endl;
+                cout<<"Name: "<<name[i]<<endl;
+                cout<<"ID: "<< ID[i]<<endl;
+                cout<<"Address: "<<address[i]<<endl;
+                cout<<"Phone: "<<phoneNo[i]<< endl;
+                found = true;
+                break;
+            }
+        }
+        if(!found){
+            cout<<"No student found with ID: "<<searchID<<endl;
+        }
+        char again;
+        cout<<"Do you want to search another ID? [y/n]: ";
+        cin>>again;
+
+        if(again == 'n' || again == 'N'){
+            break;
+        }
+    }
+}
+void ListDirectory(){
+    if(StdCount==0) {
+        cout<<"Directory is empty."<<endl;
+        return;
+    }
+
+    cout<<"SHOWING ALL MEMBERS: "<<endl;
+    for(int i=0;i<StdCount;i++) {
+        cout<<"ID: "<<ID[i]<<endl;
+        cout<<"Name: "<< name[i]<<endl;
+        cout<< "Address: "<<address[i]<<endl; 
+        cout<< "Phone No: " << phoneNo[i] <<endl;
+        cout<<endl;
+    }
+}
+
+};
+class MenU : public Student{
+     public:
+     void MainMenu()
+     { menu:
+         cout << "*************************************" << endl;
+         cout << "     Telephone Directory System      " << endl;
+         cout << "*************************************" << endl;
+         cout << "1. INSERT A NEW STUDENT " << endl;
+         cout << "2. UPDATE AN EXISTING RECORD " << endl;
+         cout << "3. DELETE A RECORD " << endl;
+         cout << "4. SEARCH STUDENT (use Name or ID)" << endl;
+         cout << "5. LIST DIRECTORY " << endl;
+         cout << "Enter Enter the Number for Option you want to proceed: ";
+         cin >> option;
+         if (option == 1)
+         {
+             InsertStudent();
+             goto menu;
+         }
+         else if (option == 2)
+         {
+             UpdateRecord();
+             goto menu;
+         }
+         else if (option == 3)
+         {
+             DeleteRecord();
+             goto menu;
+         }
+         else if (option == 4)
+         {
+             SearchStudent();
+             goto menu;
+         }
+         else if (option == 5)
+         {
+             ListDirectory();
+             goto menu;
+         }
+     }
+};
+int main(){
+ MenU S;
+ S.MainMenu();
+}
